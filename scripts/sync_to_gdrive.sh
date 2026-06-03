@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# =============================================================================
+# sync_to_gdrive.sh
+# Sync output features from the local RunPod workspace to Google Drive.
+# =============================================================================
+
+set -euo pipefail
+
+REMOTE="${1:?Usage: $0 <remote> <local_dir> <gdrive_path>}"
+LOCAL_DIR="${2:?Missing local_dir argument}"
+GDRIVE_PATH="${3:?Missing gdrive_path argument}"
+
+echo "[sync_to_gdrive] Local   : ${LOCAL_DIR}"
+echo "[sync_to_gdrive] Remote  : ${REMOTE}:${GDRIVE_PATH}"
+
+if [ ! -d "${LOCAL_DIR}" ]; then
+    echo "[sync_to_gdrive] ERROR: local directory not found: ${LOCAL_DIR}"
+    exit 1
+fi
+
+rclone sync \
+    "${LOCAL_DIR}" \
+    "${REMOTE}:${GDRIVE_PATH}" \
+    --progress \
+    --transfers 8 \
+    --checkers 16 \
+    --contimeout 60s \
+    --timeout 300s \
+    --retries 3 \
+    --low-level-retries 10 \
+    --log-level INFO
+
+echo "[sync_to_gdrive] Done."

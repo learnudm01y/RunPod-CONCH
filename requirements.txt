@@ -1,0 +1,25 @@
+# ─── Core ML stack ────────────────────────────────────────────────────────────
+torch>=2.1.0
+torchvision>=0.16.0
+transformers>=4.40.0
+huggingface_hub>=0.22.0
+timm>=0.9.16
+einops>=0.7.0
+einops-exts>=0.0.4
+open_clip_torch>=2.22.0
+
+# ─── Data handling ────────────────────────────────────────────────────────────
+h5py>=3.10.0
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+tqdm>=4.66.0
+
+# ─── HTTP client (API reporting) ──────────────────────────────────────────────
+httpx>=0.27.0
+
+# ─── HTTP server (receives jobs from Laravel via /jobs/start) ─────────────────
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
